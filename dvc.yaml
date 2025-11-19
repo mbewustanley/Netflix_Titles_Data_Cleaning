@@ -1,0 +1,13 @@
+stages:
+  Dataset_Overview:
+    cmd: python Pipeline/Dataset_Overview.py
+    deps: 
+      - Pipeline/Dataset_Overview.py
+
+  missing_data:
+    cmd: python Pipeline/missing_data.py
+    deps:
+      - Pipeline/Dataset_Overview.py
+      - Pipeline/missing_data.py
+    outs:
+      - data/processed

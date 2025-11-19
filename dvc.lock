@@ -1,0 +1,26 @@
+schema: '2.0'
+stages:
+  Dataset_Overview:
+    cmd: python Pipeline/Dataset_Overview.py
+    deps:
+    - path: Pipeline/Dataset_Overview.py
+      hash: md5
+      md5: 5956e1a5fc47e81771c8bc0228b05e10
+      size: 162
+  missing_data:
+    cmd: python Pipeline/missing_data.py
+    deps:
+    - path: Pipeline/Dataset_Overview.py
+      hash: md5
+      md5: 5956e1a5fc47e81771c8bc0228b05e10
+      size: 162
+    - path: Pipeline/missing_data.py
+      hash: md5
+      md5: 238d355618b4043f80bac8e794ed3a9b
+      size: 2816
+    outs:
+    - path: data/processed
+      hash: md5
+      md5: 3ec6b7348bffc21a95ae27bf9b00554f.dir
+      size: 1643272
+      nfiles: 1
